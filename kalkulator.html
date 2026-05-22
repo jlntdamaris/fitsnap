@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator BMI - FitSnap</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg sticky-top bg-dark">
+    <div class="container">
+        <a class="navbar-brand text-white" href="index.html">𝑭𝒊𝒕𝙎𝙣𝙖𝙥</a>
+
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link text-white" href="user.html">Dashboard</a>
+            <a class="nav-link text-white active" href="kalkulator.html">Kalkulator BMI</a>
+            <a class="nav-link text-white" href="dashboard.html">Profil Saya</a>
+            <a class="nav-link text-white" href="index.html">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<section class="d-flex align-items-center py-5" style="min-height: 85vh;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+
+                <div class="card shadow p-4 bg-white rounded border-0">
+                    <h2 class="text-center text-success mb-3 fw-bold">
+                        Kalkulator BMI
+                    </h2>
+                    <p class="text-center text-muted">
+                        Hitung Body Mass Index (BMI) Anda
+                    </p>
+                    <hr>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Berat Badan (kg)</label>
+                        <input type="number" id="berat" class="form-control" placeholder="Masukkan berat badan">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Tinggi Badan (cm)</label>
+                        <input type="number" id="tinggi" class="form-control" placeholder="Masukkan tinggi badan">
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-success py-2 fw-bold" onclick="hitungBMI()">
+                            Hitung BMI
+                        </button>
+                        <button class="btn btn-secondary py-2" onclick="resetForm()">
+                            Reset
+                        </button>
+                    </div>
+
+                    <div id="boxHasil" class="mt-4 p-3 bg-light rounded text-center" style="display: none;">
+                        <h5 class="text-muted mb-1">Skor BMI Anda:</h5>
+                        <h2 id="hasilBMI" class="display-4 fw-bold text-primary mb-2">0.0</h2>
+                        <h4 id="kategoriBMI" class="fw-bold mb-2">Normal</h4>
+                        <div id="saranBMI" class="alert small mb-0" role="alert">
+                            Saran medis kesehatan akan muncul di sini.
+                        </div>
+                        <button class="btn btn-primary" href="riwayat.html">Riwayat</button>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="bg-dark text-white py-3 text-center">
+    <p class="mb-0">&copy; 2026 UKK-JULIANTI</p>
+</footer>
+
+<script src="js/bootstrap.bundle.min.js"></script>
+
+<script>
+function hitungBMI() {
+    let beratInput = document.getElementById("berat").value;
+    let tinggiInput = document.getElementById("tinggi").value;
+
+    if (beratInput === "" || tinggiInput === "") {
+        alert("Silakan masukkan berat dan tinggi badan terlebih dahulu!");
+        return;
+    }
+
+    let berat = parseFloat(beratInput);
+    let tinggiCm = parseFloat(tinggiInput);
+    let tinggiMeter = tinggiCm / 100;
+
+    // Rumus BMI
+    let bmi = berat / (tinggiMeter * tinggiMeter);
+    bmi = bmi.toFixed(1);
+
+    let status = "";
+    let alertClass = "";
+    let textClass = "";
+    let saran = "";
+
+    if (bmi < 18.5) {
+        status = "Kurus (Kekurangan Berat Badan)";
+        alertClass = "alert-warning";
+        textClass = "text-warning";
+        saran = "Berat badan Anda kurang. Cobalah untuk meningkatkan porsi makan bernutrisi dan konsultasi dengan ahli gizi.";
+    } else if (bmi >= 18.5 && bmi <= 24.9) {
+        status = "Normal (Ideal)";
+        alertClass = "alert-success";
+        textClass = "text-success";
+        saran = "Selamat! Berat badan Anda sudah ideal dan sangat sehat. Pertahankan pola makan bergizi dan olahraga teratur.";
+    } else if (bmi >= 25.0 && bmi <= 27.0) {
+        status = "Kelebihan Berat Badan (Overweight)";
+        alertClass = "alert-warning";
+        textClass = "text-warning";
+        saran = "Anda berada dalam kategori kelebihan berat badan. Kurangi konsumsi lemak/gula berlebih dan rutin beraktivitas fisik.";
+    } else {
+        status = "Obesitas";
+        alertClass = "alert-danger";
+        textClass = "text-danger";
+        saran = "Kategori Anda termasuk Obesitas. Disarankan untuk mengatur kalori harian atau berkonsultasi dengan dokter demi mencegah penyakit kronis.";
+    }
+
+    // Menampilkan ke halaman web
+    document.getElementById("boxHasil").style.display = "block";
+    document.getElementById("hasilBMI").innerText = bmi;
+    document.getElementById("kategoriBMI").innerText = status;
+    document.getElementById("kategoriBMI").className = "fw-bold mb-2 " + textClass;
+
+    let alertBox = document.getElementById("saranBMI");
+    alertBox.className = "alert small mb-0 " + alertClass;
+    alertBox.innerText = saran;
+}
+
+function resetForm() {
+    document.getElementById("berat").value = "";
+    document.getElementById("tinggi").value = "";
+    document.getElementById("boxHasil").style.display = "none";
+}
+</script>
+</body>
+</html>

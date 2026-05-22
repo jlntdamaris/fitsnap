@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat BMI - FitSnap</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/style.css">
+    <style>
+        .bmi-badge {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: bold;
+            padding: 5px 12px;
+            border-radius: 50px;
+            color: #fff;
+        }
+        /* Penyesuaian warna badge agar serasi dengan Bootstrap */
+        .badge-kurus { background-color: #17a2b8; }
+        .badge-normal { background-color: #28a745; }
+        .badge-overweight { background-color: #ffc107; color: #333; }
+        .badge-obesitas { background-color: #dc3545; }
+    </style>
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg sticky-top bg-dark">
+    <div class="container">
+        <a class="navbar-brand text-white" href="index.html">𝑭𝒊𝒕𝙎𝙣𝙖𝙥</a>
+
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link text-white" href="user.html">Dashboard</a>
+            <a class="nav-link text-white" href="kalkulator.html">Kalkulator BMI</a>
+            <a class="nav-link text-white active" href="riwayat.html">History</a>
+            <a class="nav-link text-white" href="dashboard.html">Profil Saya</a>
+            <a class="nav-link text-white" href="index.html">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<section class="py-5" style="min-height: 85vh;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-10">
+                <div class="card shadow p-4 bg-white rounded border-0">
+                    
+                    <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-4">
+                        <h2 class="h4 mb-0 fw-bold text-dark">📋 Catatan Riwayat BMI</h2>
+                        <button class="btn btn-outline-danger btn-sm rounded-pill px-3" onclick="hapusSemua()">
+                            Hapus Semua Riwayat
+                        </button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="text-center" style="width: 60px;">No</th>
+                                    <th>Tinggi</th>
+                                    <th>Berat</th>
+                                    <th>Skor BMI</th>
+                                    <th>Kategori</th>
+                                    <th>Tanggal Cek</th>
+                                    <th class="text-center" style="width: 80px;">Aksi</th>
+                                </tr>
+                            </table>
+                            <tbody id="tabelBody">
+                                </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="bg-dark text-white text-center py-3">
+    <p class="mb-0">&copy; JULIANTI</p>
+</footer>
+
+<script>
+// 1. Ambil data riwayat pemeriksaan dari database lokal browser (localStorage)
+let riwayat = JSON.parse(localStorage.getItem('fitsnap_riwayat')) || [];
+
+// 2. Jalankan fungsi penampilan tabel saat halaman selesai dibuka
+document.addEventListener("DOMContentLoaded", () => {
+    renderTabel();
+});
+
+// 3. Fungsi konversi id ke nama tampilan teks kategori
+function labelKategori(kat) {
+    switch(kat) {
+        case 'kurus': return 'Kekurangan Berat Badan';
+        case 'normal': return 'Normal (Ideal)';
+        case 'overweight': return 'Kelebihan Berat Badan';
+        case 'obesitas': return 'Obesitas';
+        default: return 'Tidak Diketahui';
+    }
+}
+
+// 4. Fungsi menaruh/menyusun baris data ke dalam tabel HTML
+function renderTabel() {
+    const tbody = document.getElementById('tabelBody');
+    
+    // Jika tidak ada data yang tercatat
+    if (riwayat.length === 0) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="7" class="text-center py-5 text-muted">
+                    <div style="font-size: 2.5rem;" class="mb-2">📊</div>
+                    <p class="mb-0">Belum ada riwayat pencatatan. Silakan lakukan hitung kesehatan di menu Kalkulator BMI.</p>
+                </td>
+            </tr>
+        `;
+        return;
+    }
+    
+    // Looping data riwayat untuk diubah menjadi susunan baris tabel HTML <tr>
+    tbody.innerHTML = riwayat.map((item, index) => `
+        <tr>
+            <td class="text-center fw-bold text-muted">${index + 1}</td>
+            <td>${item.tinggi} cm</td>
+            <td>${item.berat} kg</td>
+            <td class="fw-bold text-primary">${item.bmi}</td>
+            <td><span class="bmi-badge badge-${item.kat}">${labelKategori(item.kat)}</span></td>
+            <td class="small text-muted">${item.tgl}</td>
+            <td class="text-center">
+                <button class="btn btn-sm btn-light text-danger border" onclick="hapusRow(${index})" title="Hapus Data">
+                    🗑️
+                </button>
+            </td>
+        </tr>
+    `).join('');
+}
+
+// 5. Fungsi menghapus baris tertentu saja
+function hapusRow(index) {
+    if (confirm('Hapus baris catatan kesehatan ini?')) {
+        riwayat.splice(index, 1);
+        localStorage.setItem('fitsnap_riwayat', JSON.stringify(riwayat));
+        renderTabel();
+    }
+}
+
+// 6. Fungsi membersihkan total seluruh data riwayat
+function hapusSemua() {
+    if (riwayat.length === 0) return;
+    if (confirm('Apakah Anda yakin ingin menghapus seluruh riwayat pemeriksaan kesehatan Anda?')) {
+        riwayat = [];
+        localStorage.setItem('fitsnap_riwayat', JSON.stringify(riwayat));
+        renderTabel();
+    }
+}
+</script>
+
+<script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

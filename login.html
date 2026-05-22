@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+
+    <!-- Bootstrap Icon -->
+    <link rel="stylesheet" href="font/bootstrap-icons.css">
+
+    <style>
+        body{
+            background-color: #f5f5f5;
+        }
+
+        .login-section{
+            min-height: 100vh;
+        }
+
+        .login-box{
+            background: white;
+            border-radius: 10px;
+        }
+
+        .logo-img{
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg bg-success sticky-top">
+    <div class="container">
+
+        <a class="navbar-brand text-white" href="#">
+            UKK-JULIANTI
+        </a>
+
+        <button class="navbar-toggler bg-light"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link text-white" href="#">Dashboard</a>
+                <a class="nav-link text-white" href="#">Tentang Kami</a>
+                <a class="nav-link text-white" href="#">Informasi BMI</a>
+                <a class="nav-link text-white" href="#">Kategori BMI</a>
+                <a class="nav-link text-white" href="#">Kontak</a>
+            </div>
+
+        </div>
+    </div>
+</nav>
+
+<!-- Login -->
+<section class="login-section d-flex align-items-center">
+
+    <div class="container">
+
+        <div class="row justify-content-center align-items-center">
+
+            <!-- Logo -->
+            <div class="col-md-4 text-center mb-4">
+                <img src="assets/logo.png" class="rounded-circle logo-img">
+            </div>
+
+            <!-- Form Login -->
+            <div class="col-md-5">
+
+                <div class="login-box p-4 shadow">
+
+                    <h3 class="text-center mb-4">
+                        Login
+                    </h3>
+
+                    <form onsubmit="event.preventDefault(); login();">
+
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label>Email</label>
+
+                            <input type="email"
+                                   id="email"
+                                   class="form-control"
+                                   placeholder="Masukkan Email"
+                                   required>
+                        </div>
+
+                        <!-- Password -->
+                        <div class="mb-3">
+                            <label>Password</label>
+
+                            <input type="password"
+                                   id="password"
+                                   class="form-control"
+                                   placeholder="Masukkan Password"
+                                   required>
+                        </div>
+
+                        <!-- Button -->
+                        <div class="d-flex justify-content-between">
+
+                            <button onclick="login()"
+                                    class="btn btn-primary">
+                                Login
+                            </button>
+
+                            <button type="reset"
+                                    class="btn btn-secondary">
+                                Batal
+                            </button>
+
+                        </div>
+
+                        <!-- Register -->
+                        <p class="text-center mt-3">
+                            Belum punya akun?
+                            <a href="register.html">
+                                Daftar disini
+                            </a>
+                        </p>
+
+                        <!-- Social Icon -->
+                        <div class="text-center mt-4">
+
+                            <a href="#" class="text-dark fs-3 me-3">
+                                <i class="bi bi-facebook"></i>
+                            </a>
+
+                            <a href="#" class="text-info fs-3 me-3">
+                                <i class="bi bi-twitter"></i>
+                            </a>
+
+                            <a href="#" class="text-success fs-3">
+                                <i class="bi bi-whatsapp"></i>
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Footer -->
+<footer class="bg-dark text-white text-center py-3">
+    <p class="mb-0">&copy; JULIANTI</p>
+</footer>
+
+<!-- Bootstrap -->
+<script src="js/bootstrap.bundle.min.js"></script>
+
+<!-- Login JS -->
+<script src="login.js"></script>
+
+</body>
+</html>

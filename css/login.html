@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>web UKK-JULIANTI</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="assets/style.css">
+</head>
+<body>
+    
+    <nav class="navbar navbar-expand-lg sticky-top bg-warning">
+        <div class="container">
+           <a class="navbar-brand text-white" href="#beranda">
+            hallo welkam 
+
+           <!-- tombol hamburger-->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- menunya -->
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <div class="navbar-nav ms-auto">
+                       <a class="nav-link  text-white" href="#beranda">beranda</a>
+                       <a class="nav-link text-white" href="#tentang kami">tentang kami</a>
+                       <a class="nav-link text-white" href="#cek BMI"> Cek BMI</a>
+                       <a class="nav-link text-white" href="#riwayat cek kesehatan"riwayat cek kesehatan</a>
+                       <a class="nav-link text-white" href="login.html">login</a>
+                    </div>
+                </div>
+        </div>
+    </nav>
+
+    <!--formulir login-->
+    <section class="login-section d-flex align-items-center">
+        <div class="container">
+            <div class="row justify-content-center align-items-center">
+
+                <!--GAMBAR-->
+                <div class="col-md-4 text-center">
+                    <img src="assets/login-card" class="logo-login">
+                </div>
+
+                <!--room-->
+                <div class="col-md-5">
+                    <div class="login-card p-5 shadow">
+                        <h3 class="text-center mb-4">login</h3>
+
+                        <form id="formlogin">
+                            <div class="mb-3">
+                                <label>username,email or mobile number</label>
+                                <input type="text" id="username,email or mobile number" class="form-control">
+                            </div>
+                        
+                            <div class="mb-3">
+                                <label>password</label>
+                                <input type="text" id="password" class="form-control">
+                            </div>
+                         <div class="d-flex justify-content-between">
+                            <button type="submit" class="btn btn-primary">login</button>
+                             <button type="reset" class="btn btn-primary">batal</button>
+                         </div>
+
+                         <p class="text-center mt-3">
+                            belum memiliki akun? <a href="#">buat akun</a>
+                         </p>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+        <footer class="bg-warning text-white py-4">
+            <div class="container text-center">
+                 <p>&copy; UKK 2026 - UKK-JULIANTI</p>
+                 <P>SMK DINAMIKA PEMBANGUNAN 2 JAKARTA</P>
+            </div>
+        </footer>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+
+    <!--JAVASCRIPT LOGIN-->
+    <script>
+    document.getElementById("formLogin").onsubmit = function(e) {
+        e.preventDefault();
+        /* buat variabelnya */
+        let u = username.value;
+        let p = passwoard.value;
+        let l = level.value;
+
+        /* percabangan login */
+         if (
+                (u === "user" && p === "user1234" && l === "User") ||
+                (u === "admin" && "admin1234" && l === "Admin")
+            ) {
+                alert("Login Berhasil");
+
+            /* Login cocok dan ketemu */
+                if (l === "Admin") {
+                    window.location.href = "admin.html";
+                } else {
+                    window.location.href = "user.html";
+                }
+
+            /* Login gak cocok keduanya */
+            } else {
+                alert("Username dan Password Salah");
+            }
+        };
+     </script>
+    </body>
+    </html>
+
+        
+    
+    </script>
+</body>
+</html> 

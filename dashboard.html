@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Akun - FitSnap</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg bg-dark navbar-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand" href="user.html">Profil Saya</a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link text-white me-2" href="kursus.html">Course List</a>
+            <a class="nav-link text-white me-2" href="riwayat.html">History</a>
+            <a class="nav-link btn btn-danger btn-sm text-white px-3" href="#" onclick="logout()">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow p-4 bg-white rounded">
+                <h2 id="welcome" class="mb-4 text-center">Selamat Datang</h2>
+                
+                <h3 class="h5 border-bottom pb-2 mb-3">Profil Akun</h3>
+
+                <div class="mb-2"><strong>Nama :</strong> <span id="nama" class="text-muted">-</span></div>
+                <div class="mb-2"><strong>Email :</strong> <span id="email" class="text-muted">-</span></div>
+                <div class="mb-4"><strong>Password :</strong> <span id="password" class="text-muted">******</span></div>
+
+                <div class="d-grid">
+                    <a href="edit-profil.html" class="btn btn-primary">Edit Profil</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="../js/dashboard.js"></script>
+<script src="../js/logout.js"></script>
+<script src="js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
